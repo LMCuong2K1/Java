@@ -1,3 +1,5 @@
+import java.util.Objects;
+
 public class Student {
     private String fullName;
     private String id;
@@ -54,5 +56,17 @@ public class Student {
                 ", age=" + age +
                 ", GPA=" + GPA +
                 '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Student student = (Student) o;
+        return age == student.age && Float.compare(GPA, student.GPA) == 0 && Objects.equals(fullName, student.fullName) && Objects.equals(id, student.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(fullName, id, age, GPA);
     }
 }

@@ -12,6 +12,9 @@ public class LinkedList<T> {
             temp = temp.getNext();
         }
     }
+    public Node<T> getHead(){
+        return this.head;
+    }
 
     public boolean addHead(T data) {
         Node<T> newNode = new Node<T>(data, this.head);
@@ -93,5 +96,15 @@ public class LinkedList<T> {
             temp = temp.getNext();
         }
         return size;
+    }
+    public boolean findItem(T item){
+        Node<T> temp = this.head;
+        while(temp!=null){
+            if(temp.getData().equals(item)){
+                return true;
+            }
+            temp = temp.getNext();
+        }
+        return false;
     }
 }
